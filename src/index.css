@@ -1,0 +1,52 @@
+:root {
+  --color-rose: #d9a6a9;
+  --color-rose-dark: #a65f64;
+  --color-nude: #efd8d7;
+  --color-gold: #b89555;
+  --color-gold-dark: #87682f;
+  --color-white: #ffffff;
+  --color-surface: #faeeee;
+  --color-paper: #fff8f7;
+  --color-ink: #493635;
+  --color-muted: #71615f;
+  --color-line: #eadcda;
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Jost', 'Aptos', 'Segoe UI', sans-serif;
+
+  color: var(--color-ink);
+  background: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-synthesis: none;
+  font-weight: 400;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: clip;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+
+#root { min-height: 100vh; }
+img { max-width: 100%; }
+
+::selection {
+  color: var(--color-ink);
+  background: var(--color-nude);
+}

@@ -1,0 +1,192 @@
+/* =========================================================
+   ANIMAÇÕES DO SITE
+   Ajuste a velocidade e os atrasos pelas variáveis abaixo.
+   ========================================================= */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: ease-in-out;
+
+  --hero-start: 150ms;        /* quando o título começa a aparecer */
+  --hero-word-step: 90ms;     /* intervalo entre as palavras do título */
+  --hero-word-duration: 850ms;
+  --hero-after-title: 760ms;  /* quando o texto abaixo do título começa */
+
+  --reveal-duration: 750ms;   /* duração da entrada ao rolar a página */
+  --reveal-distance: 28px;
+}
+
+/* ---------- Efeito de entrada do HERO (ao abrir o site) ---------- */
+.hero-title .word {
+  display: inline-block;
+  padding: 0 0.04em 0.14em 0;
+  margin-bottom: -0.14em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.hero-title .word-inner {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(105%) rotate(2deg);
+  transform-origin: left bottom;
+  animation: word-rise var(--hero-word-duration) var(--ease-out) forwards;
+  animation-delay: calc(var(--hero-start) + var(--i) * var(--hero-word-step));
+}
+
+.hero-copy .eyebrow { animation: fade-up 700ms var(--ease-out) backwards; }
+.hero-copy .eyebrow-mark { transform-origin: left center; animation: line-grow 800ms 200ms var(--ease-out) backwards; }
+
+.hero-copy .hero-intro,
+.hero-copy .hero-actions,
+.hero-copy .hero-note,
+.hero-copy .hero-facts {
+  animation: fade-up 800ms var(--ease-out) backwards;
+}
+.hero-copy .hero-intro   { animation-delay: var(--hero-after-title); }
+.hero-copy .hero-actions { animation-delay: calc(var(--hero-after-title) + 140ms); }
+.hero-copy .hero-note    { animation-delay: calc(var(--hero-after-title) + 280ms); }
+.hero-copy .hero-facts   { animation-delay: calc(var(--hero-after-title) + 420ms); }
+
+.portrait-stage::before { animation: slide-block 1000ms 250ms var(--ease-out) backwards; }
+.hero-portrait { animation: portrait-reveal 1200ms 200ms var(--ease-out) backwards; }
+.portrait-caption { animation: fade-up 800ms 1000ms var(--ease-out) backwards; }
+
+/* ---------- Entrada ao rolar a página ---------- */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity var(--reveal-duration) var(--ease-out),
+    transform var(--reveal-duration) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal-up    { transform: translateY(var(--reveal-distance)); }
+.reveal-left  { transform: translateX(calc(var(--reveal-distance) * -1)); }
+.reveal-right { transform: translateX(var(--reveal-distance)); }
+.reveal-fade  { transform: none; }
+.reveal.is-visible { opacity: 1; transform: none; will-change: auto; }
+
+/* ---------- Cards de procedimentos ---------- */
+.procedure-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 320ms var(--ease-soft), box-shadow 320ms var(--ease-soft), border-color 320ms var(--ease-soft);
+}
+
+/* linha dourada que cresce no topo */
+.procedure-card::before {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-gold), #e2c68d);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 500ms var(--ease-out);
+}
+
+.procedure-card:hover,
+.procedure-card:focus-within {
+  transform: translateY(-8px);
+  border-color: var(--color-gold);
+  box-shadow: 0 22px 44px rgba(73, 54, 53, 0.14), 0 0 0 1px rgba(184, 149, 85, 0.25);
+}
+.procedure-card:hover::before,
+.procedure-card:focus-within::before { transform: scaleX(1); }
+
+/* brilho que atravessa a área da imagem */
+.procedure-art::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  content: '';
+  pointer-events: none;
+  transform: translateX(-120%);
+}
+.procedure-card:hover .procedure-art::after { transform: translateX(120%); transition: transform 900ms var(--ease-out); }
+
+.procedure-art > img { transition: transform 700ms var(--ease-out); }
+.procedure-card:hover .procedure-art > img { transform: scale(1.07); }
+
+.procedure-image-placeholder svg { transition: transform 450ms var(--ease-out), color 300ms ease; }
+.procedure-card:hover .procedure-image-placeholder svg { color: var(--color-gold-dark); transform: translateY(-5px) scale(1.12) rotate(-6deg); }
+
+.procedure-number { transition: color 300ms ease, transform 400ms var(--ease-out); }
+.procedure-card:hover .procedure-number { color: var(--color-gold-dark); transform: translateX(4px); }
+
+.procedure-content h3 { transition: color 300ms ease; }
+.procedure-card:hover .procedure-content h3 { color: var(--color-rose-dark); }
+
+.text-link svg { transition: transform 300ms var(--ease-out); }
+.text-link:hover svg,
+.procedure-card:hover .text-link svg { transform: translate(3px, -3px); }
+
+/* ---------- Card de resultados (antes e depois) ---------- */
+.result-case {
+  transition: transform 320ms var(--ease-soft), box-shadow 320ms var(--ease-soft), border-color 320ms var(--ease-soft);
+  animation: fade-up 700ms var(--ease-out) backwards;
+}
+.result-case:hover,
+.result-case:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--color-gold);
+  box-shadow: 0 24px 48px rgba(73, 54, 53, 0.14), 0 0 0 1px rgba(184, 149, 85, 0.25);
+}
+.result-case .comparison-frame { animation: frame-in 800ms var(--ease-out) backwards; }
+.result-case .comparison-frame:nth-child(2) { animation-delay: 140ms; }
+.comparison-frame img { transition: transform 700ms var(--ease-out); }
+.comparison-frame:hover img { transform: scale(1.05); }
+
+.testimonial-placeholder { transition: transform 320ms var(--ease-soft), box-shadow 320ms var(--ease-soft), border-color 320ms var(--ease-soft); }
+.testimonial-placeholder:hover { transform: translateY(-4px); border-color: var(--color-gold); box-shadow: 0 16px 34px rgba(73, 54, 53, 0.1); }
+.testimonial-placeholder > svg { transition: transform 450ms var(--ease-out); }
+.testimonial-placeholder:hover > svg { transform: scale(1.15) rotate(-6deg); }
+
+/* ---------- Botões ---------- */
+.button { transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 250ms var(--ease-out), box-shadow 250ms ease; }
+.button:not(.button-disabled):hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(73, 54, 53, 0.18); }
+.button:not(.button-disabled):active { transform: translateY(0); box-shadow: none; }
+.button-float:hover { transform: translateY(-3px) scale(1.03); }
+
+/* ---------- Keyframes ---------- */
+@keyframes word-rise {
+  from { opacity: 0; transform: translateY(105%) rotate(2deg); }
+  to   { opacity: 1; transform: translateY(0) rotate(0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes line-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes portrait-reveal {
+  from { clip-path: inset(0 0 100% 0); transform: scale(1.08); }
+  to   { clip-path: inset(0 0 0 0); transform: scale(1); }
+}
+@keyframes slide-block {
+  from { opacity: 0; transform: translate(-24px, 24px); }
+  to   { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes frame-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- Acessibilidade: respeita "reduzir movimento" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .word-inner,
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .hero-portrait { clip-path: none !important; }
+  .procedure-card:hover,
+  .result-case:hover,
+  .testimonial-placeholder:hover,
+  .button:hover { transform: none !important; }
+  .procedure-card:hover .procedure-art > img,
+  .comparison-frame:hover img { transform: none !important; }
+}
